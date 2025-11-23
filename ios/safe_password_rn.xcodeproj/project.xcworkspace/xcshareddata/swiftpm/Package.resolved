@@ -1,0 +1,15 @@
+{
+  "originHash" : "4de21c1002f458049cfcecfe308afbc8733e064bef5439c74fb9fdd9bf5b7723",
+  "pins" : [
+    {
+      "identity" : "safepasswordioslib",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/wuilmerj24/SafePasswordiOSLib.git",
+      "state" : {
+        "revision" : "6ba7927e40882cb3a93649ce7a08ee1dfa488c42",
+        "version" : "1.0.4"
+      }
+    }
+  ],
+  "version" : 3
+}

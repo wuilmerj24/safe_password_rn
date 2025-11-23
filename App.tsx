@@ -6,11 +6,13 @@
  */
 
 import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { useState } from 'react';
+import { StatusBar, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { generatePassword } from './Safepassword';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -25,13 +27,14 @@ function App() {
 
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
-
+  const [password,setPassword]=useState("NONE");
+  setTimeout(async() => {
+    const psw = await generatePassword(10,true,true,true);
+    setPassword(psw)
+  }, 1000);
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+      <Text>Password {password} </Text>
     </View>
   );
 }
@@ -39,6 +42,8 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent:'center',
+    alignItems:'center'
   },
 });
 
